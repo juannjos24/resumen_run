@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Resumen Run · tu año corriendo en video</title>
+<meta name="description" content="Convierte tu exportación de Samsung Health o Strava en un video vertical animado con tus rutas reales. Todo se procesa en tu navegador.">
+<link rel="stylesheet" href="css/style.css">
+<script type="importmap">
+{ "imports": { "three": "./vendor/three/build/three.module.js", "three/addons/": "./vendor/three/examples/jsm/" } }
+</script>
+</head>
+<body>
+<header>
+  <h1>Resumen Run</h1>
+  <p>Tu año corriendo, en un video vertical hecho con tus rutas GPS reales.</p>
+</header>
+
+<main>
+  <section class="panel" id="panel">
+    <div class="step" id="step-data">
+      <h2><span>1</span> Sube tus datos</h2>
+      <label class="drop" id="drop">
+        <input type="file" id="files" multiple accept=".zip,.gpx,.tcx,.fit,.gz">
+        <strong>Arrastra aquí tus archivos o haz clic</strong>
+        <small>Zip de Samsung Health · zip de exportación de Strava · archivos GPX, TCX o FIT.<br>Puedes combinar varios: las carreras repetidas se cuentan una sola vez.</small>
+      </label>
+      <p class="note">Tus archivos no se suben a ningún servidor: se leen en este navegador. Solo se consulta el mapa de la zona a OpenStreetMap.</p>
+      <details>
+        <summary>¿Cómo obtengo mis archivos?</summary>
+        <p><b>Samsung Health:</b> app → Ajustes → Descargar datos personales. Sube el zip tal cual.</p>
+        <p><b>Strava:</b> strava.com → Configuración → Mi cuenta → Descarga o elimina tu cuenta → Solicitar archivo. Llega un zip por correo.</p>
+      </details>
+      <pre class="log" id="log" hidden></pre>
+    </div>
+
+    <div class="step" id="step-config" hidden>
+      <h2><span>2</span> Configura</h2>
+      <div class="row">
+        <label>Año <select id="year"></select></label>
+        <label>Meta anual (km) <input type="number" id="goal" min="0" step="10" value="1000"></label>
+      </div>
+      <fieldset id="types"><legend>Actividades a incluir</legend></fieldset>
+      <div class="summary" id="summary"></div>
+      <h3>Hitos <small>aparecen arriba a la izquierda cuando se dibuja esa carrera</small></h3>
+      <div id="milestones"></div>
+      <button class="ghost" id="add-ms" type="button">+ Agregar hito</button>
+      <button class="primary" id="build" type="button">Generar vista previa</button>
+      <div class="progress" id="progress" hidden><div></div><span></span></div>
+    </div>
+
+    <div class="step" id="step-export" hidden>
+      <h2><span>3</span> Revisa y exporta</h2>
+      <p class="note" id="scene-info"></p>
+      <button class="ghost" id="stills" type="button">Ver 4 cuadros fijos (inicio, mitad, hito y esfera)</button>
+      <button class="primary" id="export" type="button">Exportar MP4 (1080×1920 · 30 fps · 25 s)</button>
+      <div class="progress" id="xprogress" hidden><div></div><span></span></div>
+      <p class="note" id="export-info"></p>
+      <a class="download" id="download" hidden>Descargar video</a>
+    </div>
+  </section>
+
+  <section class="stage">
+    <div class="frame">
+      <canvas id="view" width="1080" height="1920"></canvas>
+      <div class="placeholder" id="placeholder">La vista previa aparecerá aquí</div>
+    </div>
+    <div class="transport" id="transport" hidden>
+      <button id="play" type="button" aria-label="Reproducir">▶</button>
+      <input type="range" id="scrub" min="0" max="25" step="0.0333" value="0">
+      <output id="time">0.0 s</output>
+    </div>
+  </section>
+</main>
+
+<section class="stills" id="stills-grid" hidden></section>
+
+<footer>
+  Mapa: © colaboradores de OpenStreetMap (ODbL) · Relieve: Mapzen Terrain Tiles · Tipografía Inter.
+</footer>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,16 @@
+# Datos personales: nunca al repositorio
+*.zip
+*.gpx
+*.tcx
+*.fit
+*.gz
+salidas/
+node_modules/
+.DS_Store
+
+# Exportaciones descomprimidas (datos de salud)
+Samsung Health/
+samsunghealth_*/
+export_*/
+activities/
+activities.csv
